@@ -4,12 +4,20 @@ const taskList = document.getElementById('task-list');
 
 function addTask() {
     const taskText = taskInput.value.trim();
-    if (taskText === "") {
-        alert("Vui lòng nhập công việc!");
-        return;
-    }
+    if (taskText === "") return;
+
     const li = document.createElement('li');
-    li.innerHTML = `<span>${taskText}</span>`;
+    // Thêm nút xóa vào cấu trúc
+    li.innerHTML = `
+        <span>${taskText}</span>
+        <button class="delete-btn" style="background:#dc3545; color:white; border:none; padding:2px 6px; cursor:pointer;">X</button>
+    `;
+
+    // Thêm sự kiện xóa khi bấm nút X
+    li.querySelector('.delete-btn').addEventListener('click', function() {
+        li.remove();
+    });
+
     taskList.appendChild(li);
     taskInput.value = "";
 }
